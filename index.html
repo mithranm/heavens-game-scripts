@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Heaven's Game — Voice Actor Scripts</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --panel: #111827;
+    --border: #1f2937;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    display: flex;
+    min-height: 100vh;
+  }
+  aside {
+    width: 300px;
+    flex-shrink: 0;
+    background: var(--panel);
+    border-right: 1px solid var(--border);
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  aside h1 {
+    margin: 0 0 2px 0;
+    font-size: 18px;
+    color: #f8fafc;
+    letter-spacing: 0.4px;
+  }
+  .sub { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+  .scene-btn {
+    text-align: left;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .scene-btn:hover { background: #1e293b; border-color: #334155; }
+  .scene-btn.active { background: #172554; border-color: var(--accent); }
+  .scene-btn .stitle { font-weight: 600; font-size: 13.5px; display: block; }
+  .scene-btn .sts { font-size: 11px; color: var(--muted); margin-top: 3px; display: block; }
+  main {
+    flex: 1;
+    padding: 24px 36px 80px;
+    max-width: 920px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .toolbar {
+    position: sticky;
+    top: 0;
+    background: rgba(11, 17, 32, 0.94);
+    backdrop-filter: blur(8px);
+    padding: 12px 0 14px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 22px;
+    z-index: 10;
+  }
+  .toolbar-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .pill {
+    background: #1e293b;
+    color: var(--text);
+    border: 1px solid #334155;
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 12.5px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .pill:hover { border-color: var(--accent); }
+  .pill.active { background: var(--accent); color: #0b1120; border-color: var(--accent); font-weight: 700; }
+  .toggle-wrap {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .toggle-wrap a { color: var(--accent); text-decoration: none; }
+  .scene-header h2 { margin: 0 0 4px 0; font-size: 22px; color: #f8fafc; }
+  .scene-header .meta { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+  .block {
+    background: #111827;
+    border: 1px solid var(--border);
+    border-left: 4px solid #475569;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 14px;
+    transition: opacity 0.15s, border-color 0.15s, background 0.15s;
+  }
+  .block.dimmed { opacity: 0.25; }
+  .block.highlighted { background: #142238; border-color: #38bdf8; }
+  .actor-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .block p {
+    margin: 0 0 10px 0;
+    line-height: 1.65;
+    font-size: 15.5px;
+    color: #f1f5f9;
+  }
+  .block p:last-child { margin-bottom: 0; }
+  .line-row {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+  .line-row:last-child { margin-bottom: 0; }
+  .line-num {
+    flex-shrink: 0;
+    width: 32px;
+    text-align: right;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 12px;
+    color: #64748b;
+    user-select: none;
+  }
+  .line-text {
+    flex: 1;
+    line-height: 1.65;
+    font-size: 15.5px;
+    color: #f1f5f9;
+  }
+  .paren {
+    display: inline-block;
+    color: #fbbf24;
+    font-size: 13px;
+    font-style: italic;
+    margin-bottom: 4px;
+  }
+  @media (max-width: 820px) {
+    body { flex-direction: column; }
+    aside { width: 100%; border-right: none; border-bottom: 1px solid var(--border); }
+    main { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+  <aside>
+    <h1>HEAVEN'S GAME</h1>
+    <div class="sub">Voice Actor Scripts · v0.1.0 · Updated 2026-12-03 22:11</div>
+    <div id="scene-list"></div>
+  </aside>
+  <main>
+    <div class="toolbar">
+      <div class="toolbar-row" id="actor-pills"></div>
+      <div class="toolbar-row" style="margin-top:8px;">
+        <div class="toggle-wrap" style="margin-left:0;">
+          <label><input type="checkbox" id="only-mine" /> Show selected actor's lines only</label>
+          <button class="pill" id="copy-link-btn" type="button" style="padding:3px 10px;">Copy Share Link</button>
+          <a id="raw-link" href="#" target="_blank">Raw Markdown ↗</a>
+        </div>
+      </div>
+    </div>
+    <div class="scene-header">
+      <h2 id="scene-title"></h2>
+      <div class="meta" id="scene-meta"></div>
+    </div>
+    <div id="script-body"></div>
+  </main>
+<script>
+const SCENES = [{"scene_id": "death_of_zafiras_childhood_friend", "title": "The Death of Zafira's Childhood Friend (Chennai Gaming Parlour)", "timestamp": "2021-07-15T16:30:00+05:30", "filename": "death_of_zafiras_childhood_friend.md", "blocks": [{"actor": "Light", "content": "He's in my sights.\n\nThe frail boy is playing VALORANT with his little friend. Hahaha, I used to love those games too. Now I'm about to fail my thesis and have no time to waste.\n\nThe air inside the gaming parlour smells like overheated silicon, damp concrete, and instant noodles. A few computers sit empty, their chairs pushed beneath the desks.\n\nNobody looks up from their monitors."}, {"actor": "Mithran", "content": "\"They're coming B!\""}, {"actor": "Light", "content": "I hear his callout from the third row down. Are they actually pushing his site, or did he fall for a fake? I watch as he gets one-tapped rather brutally as he's attempting to make a stand behind the generator.\n\nThe round ends. I pull an empty chair beside him and tap him on the shoulder.\n\n(Friendly)\n\"Hey, would you mind if I boost you?\""}, {"actor": "Mithran", "content": "\"AH! Who are you?\""}, {"actor": "Light", "content": "\"Call me *Anna (NOTE: pronounced uhh-na)*.\"\n\nHe looks at me suspiciously."}, {"actor": "Mithran", "content": "\"You can get me silver? Then I'll call you *Anna*.\""}, {"actor": "Light", "content": "I hear a voice crackle through his headset."}, {"actor": "Mina", "content": "\"Raam, who is that?\""}, {"actor": "Light", "content": "I lean slightly towards the microphone.\n\n\"Just your new teammate.\""}, {"actor": "Mithran", "content": "\"He's a random *Anna*, but he says he can boost us Zafira. Let's see.\""}, {"actor": "Light", "content": "I pull up a chair properly and glance at his monitor.\n\n\"You're playing healer?\""}, {"actor": "Mithran", "content": "\"Yes.\""}, {"actor": "Light", "content": "\"Good. At least you've made one sensible decision today.\""}, {"actor": "Mina", "content": "\"Don't listen to him, duelist is way better!\""}, {"actor": "Light", "content": "Hahaha, this is going to be fun. I login to the PC next to him.\n\n\"Come on, Raam. Invite me already.\"\n\nI join their party and we queue up for another match.\n\nThe first game is rather entertaining.\n\nRaam has a habit of taking fights he has absolutely no business taking. He rushes into sites without checking corners, wastes his utility, and seems to believe that every opponent is one bullet away from death.\n\nZafira is very vocal about his shortcomings."}, {"actor": "Mina", "content": "\"Why are you peeking! Stop it Raam!\"\n\n\"He was one HP!\"\n\n\"Why didn't you trade me?\"\n\n\"You didn't have him! You died!\""}, {"actor": "Light", "content": "I chuckle.\n\n\"Zafira's right, you know. You need to improve your gamesense.\""}, {"actor": "Mithran", "content": "\"ANNA!\""}, {"actor": "Light", "content": "\"Sorry, not sorry. You're lucky I'm here.\"\n\nI don't carry them quite as hard as I could. There's something to be said for letting children believe they're contributing.\n\nBy the third match, we've developed something resembling teamwork. Raam starts listening to my callouts, Zafira coordinates her utility with mine, and we win a few rounds that have no business being won."}, {"actor": "Mithran", "content": "\"Oh man, I am the goat.\""}, {"actor": "Light", "content": "\"Don't get too ahead of yourself.\""}, {"actor": "Mithran", "content": "\"Anna, you play very good. Let's play tomorrow again?\""}, {"actor": "Light", "content": "\"Sure, you want something to eat? You've been sitting here for ages. My treat.\""}, {"actor": "Mithran", "content": "\"Really?\""}, {"actor": "Light", "content": "\"Of course.\""}, {"actor": "Mithran", "content": "\"Can I get crisps?\""}, {"actor": "Light", "content": "\"Yeah, anything else?\""}, {"actor": "Mithran", "content": "\"Goli soda.\""}, {"actor": "Light", "content": "\"Very well.\"\n\nI get up and make my way towards the counter. The selection is fairly uninspiring, but I manage to find a packet of chips and the cold drink.\n\nWhen I return, Raam is still arguing with Zafira about their last match.\n\nI open his drink and set it on the desk next to him.\n\n\"Here you go.\""}, {"actor": "Mithran", "content": "\"Thank you, *Anna*!\""}, {"actor": "Light", "content": "\"Don't mention it.\"\n\nHe opens the packet and takes a sip of his drink while I settle back into my chair.\n\n\"So, Zafira. What standard are you in?\""}, {"actor": "Mina", "content": "\"Fifth.\""}, {"actor": "Light", "content": "\"Fifth standard? Rather young to be spending this much time on Val, aren't you?\""}, {"actor": "Mina", "content": "\"I'm not that young!\""}, {"actor": "Light", "content": "\"Of course not, big girl.\""}, {"actor": "Mina", "content": "\"And I study!\""}, {"actor": "Light", "content": "\"Good. You should focus on school. These games aren't going anywhere.\""}, {"actor": "Mina", "content": "\"That's what *Abbu* says.\""}, {"actor": "Light", "content": "I laugh.\n\n\"Thankfully, I'm not your dad. I have enough problems of my own.\"\n\nRaam giggles. It's rather remarkable how quickly children grow comfortable around strangers.\n\n\"How long have you two known each other?\""}, {"actor": "Mithran", "content": "\"Quite long.\""}, {"actor": "Light", "content": "\"How long is quite long?\""}, {"actor": "Mithran", "content": "\"Since last year, I think.\""}, {"actor": "Light", "content": "Raam begins explaining. Something about a match, a particularly embarrassing mistake, and how Zafira had apparently spent the next several minutes making fun of him. I'm totally zoned out. It should be kicking in at any moment now.\n\nHe remembers the map. The agents they were playing. All the little details.\n\nI listen."}, {"actor": "Mina", "content": "\"Do you remember the other games we play? The one where you kept falling off the map?\""}, {"actor": "Mithran", "content": "\"Which one?\""}, {"actor": "Mina", "content": "\"The one where we build and shoot!\""}, {"actor": "Mithran", "content": "\"Oh, that one!\""}, {"actor": "Light", "content": "He laughs. Then he stops. I turn towards him.\n\n\"What is it, little boy?\""}, {"actor": "Mithran", "content": "\"I forgot.\""}, {"actor": "Mina", "content": "\"Forgot what?\""}, {"actor": "Light", "content": "He looks at his monitor."}, {"actor": "Mithran", "content": "\"Nothing. Never mind.\""}, {"actor": "Mina", "content": "\"You're so stupid! It starts with Fort!\""}, {"actor": "Light", "content": "He doesn't respond.\n\nI watch him take another sip from his drink.\n\n\"Are you feeling alright, Raam?\""}, {"actor": "Mithran", "content": "\"Yes, *Anna*.\""}, {"actor": "Light", "content": "His answer comes a little too slowly.\n\n\"Are you sure?\"\n\nHe nods.\n\nI turn back towards the monitor.\n\nThe prototype has never been particularly elegant. Its effects are unpredictable, and the boundaries between one memory and another become rather messy. But the principle is straightforward enough.\n\nA memory brought into consciousness is a memory made vulnerable.\n\nAnd children are remarkably fond of remembering things.\n\n\"Raam?\""}, {"actor": "Mithran", "content": "\"Hm?\""}, {"actor": "Light", "content": "\"Zafira asked you a question.\""}, {"actor": "Mithran", "content": "\"What question?\""}, {"actor": "Mina", "content": "\"Ugh, Raam you're making me really upset!\""}, {"actor": "Light", "content": "I wait intently as his focus *fades*, swallowed by the light of his monitor."}, {"actor": "Mithran", "content": "\"Zafira?\""}, {"actor": "Mina", "content": "\"Yes?\""}, {"actor": "Mithran", "content": "\"Who is that?\""}]}, {"scene_id": "atlas_and_adam_childhood", "title": "Atlas & Adam Childhood (Jordan Orphanage & Miami Canal Docks)", "timestamp": "2035-08-15T21:00:00-05:00", "filename": "atlas_and_adam_childhood.md", "blocks": [{"actor": "Mithran", "content": "\"Tonight's the night, Atlas. We're going to start making enough money to move to Centroid.\""}, {"actor": "Azaan", "content": "Adam has been talking about this all afternoon. He's got the shaky leg."}, {"actor": "Mithran", "content": "\"We're going to have our own place. No more shitty classrooms, no more curfews. We could actually do something with our lives!\""}, {"actor": "Azaan", "content": "I can't help but smile. His ambition is what carries me through the toughest of times. Sometimes I wonder where I'd be without him."}, {"actor": "Mithran", "content": "\"We're going to be so *fucking* rich!\""}, {"actor": "Azaan", "content": "Fifty miles east across the water, Centroid is still rising out of the ocean. Skylar's crew potentially offers more money than we'd ever see stuck here in the Orphanage.\n\nBut I've heard the stories.\n\nPirate recruits end up in jail, or dead, never heard from again. I fingerspell."}, {"actor": "Mithran", "content": "(Whispering to himself, reading Atlas's signs)\n\"Should we really do this? We're taking a huge risk.\"\n\n\"We? I mean... I could just go, right? You stay out of it.\""}, {"actor": "Azaan", "content": "Not what I wanted to hear. I grab my phone and start typing.\n\n\"Fuck that. We do this together.\""}, {"actor": "Mithran", "content": "\"Yeah, that's what I thought.\""}, {"actor": "Azaan", "content": "Adam's grin returns. I suppose there's no talking him out of it.\n\nWe head over to the bedrooms to hide our phones under our pillows. We'll also need a wardrobe change. Dark clothing is preferred by the Pirates.\n\nI change into a dark gray zip-up jacket and gray jeans. Adam puts on a black collared shirt and dress pants. He needs to chill out.\n\nIt's nine o'clock, right after curfew. The hallway lights dim to night mode. We wait near the laundry room until Sister Clara's footsteps fade down the stairs.\n\nAdam looks over at me."}, {"actor": "Mithran", "content": "\"Ready?\""}, {"actor": "Azaan", "content": "I nod.\n\nWe slip out through the back laundry window and cut through two side alleys toward the canal docks.\n\nFifty miles east, Centroid's construction glow is barely visible along the horizon. It's strange to think that a place like that is being built so close to somewhere like this.\n\nSkylar is waiting under a dead streetlight by an old boat shed, leaning against a metal crate.\n\nShe's not quite what I expected. Her dark hair is neatly tied back, and she's wearing a plain, buttoned-up coat. There's nothing particularly intimidating about her appearance. No flashy jewelry, no obvious weapons, no effort to look dangerous. She could pass for an office worker or a school administrator.\n\nEven her expression is rather pleasant.\n\nIt's difficult to reconcile that with the stories about her crew."}, {"actor": "Vacant: Skylar", "content": "\"Look who actually showed up. And you brought your quiet half, Adam.\""}, {"actor": "Mithran", "content": "\"AJ's with me. We're a duo.\""}, {"actor": "Vacant: Skylar", "content": "\"A duet? That's cute.\""}, {"actor": "Azaan", "content": "She gives us an almost amused smile before signaling for us to follow her onto the boat.\n\nIt's a pretty big fishing vessel, but it's old. Paint is peeling along the hull, and the deck creaks under our feet. We climb aboard without asking questions.\n\nShe leads us down a short ladder into the boat's hold. A single yellow bulb hangs overhead. Along the far wall sit two wire cages, each holding a chicken.\n\nSkylar stops beside a wooden crate and pulls out two revolvers from her coat. She sets them down.\n\nShe loads two bullets into the first revolver and spins its cylinder before closing it. She loads one more into the other and does the same."}, {"actor": "Vacant: Skylar", "content": "\"Time for your initiation, children.\""}, {"actor": "Azaan", "content": "She picks up the first revolver and looks between us."}, {"actor": "Vacant: Skylar", "content": "\"Here's how this works. Eleven trigger pulls between all of us. Neither revolver gets pulled more than six times. You have to aim at every living thing in this hold at least once. And if a bullet fires, it has to be a point-blank kill.\""}, {"actor": "Azaan", "content": "She pauses, looking at Adam."}, {"actor": "Vacant: Skylar", "content": "\"Understand?\""}, {"actor": "Azaan", "content": "Adam nods.\n\nShe approaches the first cage and presses the revolver against the wire mesh.\n\nBang. One.\n\nThe shot rings through the tight room as the chicken drops. I flinch backward toward the ladder. Adam doesn't move an inch."}, {"actor": "Vacant: Skylar", "content": "\"That's dinner.\""}, {"actor": "Azaan", "content": "She holds the revolver out. Adam takes it, examining the cylinder."}, {"actor": "Mithran", "content": "\"You must have loaded two bullets right next to each other. It's about fifty-fifty whether the next chamber is live.\""}, {"actor": "Azaan", "content": "Skylar's silence is the tell.\n\nAdam turns toward the second cage.\n\nClick. Two."}, {"actor": "Mithran", "content": "\"There. The next three chambers are all empty.\""}, {"actor": "Azaan", "content": "He turns the barrel toward himself and presses it against his chest.\n\nClick. Three.\n\nThen he points it at me.\n\nAdam grins.\n\nI freeze. I heard the logic. But staring down a gun barrel in my best friend's hand makes my knees go weak.\n\n*I'm scared.*\n\nAdam's smile disappears. He turns the barrel toward Skylar.\n\nClick. Four.\n\nAdam brings the gun down and extends it toward me, grip first."}, {"actor": "Mithran", "content": "\"Trust me, AJ. This is the last empty chamber. After this, we switch guns. The next one's even easier.\""}, {"actor": "Azaan", "content": "I stare at the revolver. I don't reach for it."}, {"actor": "Mithran", "content": "\"Come on, bro. It's empty.\""}, {"actor": "Azaan", "content": "I shake my head.\n\nI look down at the floorboards.\n\nAdam's expression tightens. He lets out an annoyed breath, snatches the revolver back, and steps toward me."}, {"actor": "Mithran", "content": "\"Why can't you just trust me, you need to remember who I am!\""}, {"actor": "Azaan", "content": "He presses the barrel against my chest.\n\nClick. Five.\n\nI flinch anyway.\n\nAdam sets it down and picks up the other revolver. He walks over to the last cage and holds the barrel against its wire mesh, inches from the chicken.\n\nClick. Six.\n\nClick. Seven.\n\nClick. Eight.\n\nClick. Nine.\n\nBang. The chicken bursts into a cloud of feathers.\n\nTen.\n\nAdam turns the barrel on himself.\n\nClick. Eleven.\n\nHe sets the revolver down."}, {"actor": "Vacant: Skylar", "content": "\"Not bad, kid. Most people see a gun and stop thinking.\""}, {"actor": "Azaan", "content": "She picks up the first revolver and holds it out to Adam. The one with the remaining bullet still waiting in its cylinder."}, {"actor": "Vacant: Skylar", "content": "\"You're in, Adam.\""}]}, {"scene_id": "kaylor_and_zafira_argument", "title": "Professor Kaylor's and Zafira's Argument (Spire HQ)", "timestamp": "2041-08-13T14:00:00-05:00", "filename": "kaylor_and_zafira_argument.md", "blocks": [{"actor": "Mina", "content": "\"Kaylor what have you done!\"\n\nI gently slam my hand down on the exotic hardwood, my eyes piercing into his stone cold stoicism."}, {"actor": "TheDude", "content": "\"There's no need for a staring contest, Ms. Noor.\""}, {"actor": "Mina", "content": "\"You pulled the candidate shortlist out of my email, without even asking me beforehand?\"\n\nI try not to raise my voice, but it turns into a cobra's hiss.\n\n\"I was going to scout every one of those subjects myself, on my own time!\""}, {"actor": "TheDude", "content": "\"Zafira, you and I both know that would be a horrendous use of your time. I need you to just pick someone and focus on cultivating them. I do not appreciate you wasting billable hours on your own whims.\""}, {"actor": "Mina", "content": "*Hate it when he only hears what he wants to.*\n\n\"I just said I wasn't billing anyone for this! I want to ensure I choose the *right* candidate to stick my name next to.\""}, {"actor": "TheDude", "content": "\"I sympathize with your ambition. I know it's why you left your doctoral program. Still, you're a professional on our payroll. Your priority is moving onto the next phase of the mission. That is *final*.\""}, {"actor": "Mina", "content": "(Nearly drop the F bomb, but hold your tongue)\n\"Fine.\"\n\nI take my leave with haste, but with enough restraint to avoid making a scene for the rest of the floor to enjoy.\n\nThis is the worst day of my week."}]}, {"scene_id": "zafira_crosses_southwest_bridge", "title": "Zafira Crosses Southwest Gate Bridge (Zafira POV)", "timestamp": "2041-11-13T17:45:00-05:00", "filename": "zafira_crosses_southwest_bridge.md", "blocks": [{"actor": "Mina", "content": "My speedometer reads 170 km/h, but I'm still not going fast enough to satisfy my adrenaline itch. The suburbs of Exeter blur in my rearview mirror as I tear south toward the Satellite.\n\nI open Spotify and wince as my workout playlist blasts through the speakers. I gesture to lower the volume, then let myself slip into a trance as the road stretches ahead. Eventually, KAIA, my assistant, interrupts the music."}, {"actor": "Mithran", "content": "\"Fifty-two minutes until the report is due.\""}, {"actor": "Mina", "content": "I silence it, but a second notification appears.\n\n\"Fine. I'm getting to it!\"\n\nI toggle the heads-up display and pull up the assignment: Atlas Jordan.\n\nHe bears the surname of Jordan Orphanage in South Florida. He's a music producer, primarily specializing in rhythm and blues. That's mildly interesting.\n\n\"KAIA, I made a memory not to double-text me, right?\""}, {"actor": "Mithran", "content": "\"But he's managed to produce a substantial body of work without being able to speak. I find this particularly noteworthy.\""}, {"actor": "Mina", "content": "\"That doesn't tell me whether he actually has what it takes to command a stage. What about his personality?\""}, {"actor": "Mithran", "content": "\"Artists that have sung for him describe him as a friendly, helpful, and extremely creative person. More importantly, he has links to the pirates, and the police suspect him of smuggling contraband across the bridge in his employer's cabs.\""}, {"actor": "Mina", "content": "\"Huh. There will be complications if he's charged, but he shows some promise. Let's see how he behaves under pressure.\"\n\nI slam on the brakes as the Southwest Bridge gates come into focus around the bend. Tires screech as I skid to a stop, just as a guard in full uniform steps out of the checkpoint's station, signaling for me to halt.\n\nMy body reacts instantly, leaping from my seat and landing on the hood of my car before the butterfly doors even finish swinging upward. I absorb the impact with the side of my thigh, careful not to dent the body.\n\nThe guard is unfazed as he sweeps a mirror beneath the chassis and inspects the inside of the vehicle. As he's straightening up to speak, I'm already prepared.\n\n\"Zafira, BBN08. The stars spatter against the canvas of the night sky with such grace, don't they?\"\n\nThe guard chuckles before returning to his partner in the station. A moment later, the intercom crackles to life."}, {"actor": "Mithran", "content": "(over intercom)\n\"Got no time to spare today, huh, Z?\""}, {"actor": "Mina", "content": "Jonathan's on shift tonight. I remember when we first met, three months ago. I was still trembling with rage as I passed through the junction. Professor Kaylor had taken my work and distributed it among the other scouts. He hadn't even consulted me beforehand.\n\nJonathan was the first person who bothered to ask if I was alright.\n\n\"Yup!\"\n\nI vault back into the driver's seat, grinning at the station as I speed away. A quick tap on the controls activates the car's jump function, sending me sailing over the lowering vertical barrier.\n\nThe bridge stretches ahead, framed by a series of enormous metallic arches. I floor the pedal, and the dashboard flashes green and switches contexts.\n\nI enter a magnetic field that slightly lifts my car off the asphalt, but my speedometer is still capped at three hundred.\n\n\"The Zaprings are feeling slower by the day, why did I even pay for the highest trim…\"\n\nFinally, I'm out the other side. I keep accelerating until I reach the industrial architecture."}]}, {"scene_id": "zafira_confronts_stochastic", "title": "Zafira Confronts Stochastic (Spire Floor 3 Urban Combat Simulation)", "timestamp": "2041-11-21T20:00:00-05:00", "filename": "zafira_confronts_stochastic.md", "blocks": [{"actor": "Mina", "content": "I hug the right side of the wall as I turn left around the corner. As I catch a glimpse of my target, I halt mid-step, snatching my hairpin and flicking it across the floor between the closing elevator doors.\n\nShit. He noticed. I have to act now.\n\n\"MIMO, use the stairwell!\"\n\nHe darts through the doorway. I follow him into the spiral staircase. MIMO hovers in the middle of the staircase, and I splay my hands toward his frame, bracing myself.\n\nLiftoff.\n\nMy NVision locks onto the hairpin, tracking its position through the walls as the elevator climbs. MIMO keeps pace, and I watch the marker approach the third floor.\n\nThe elevator stops.\n\nI catch the railing and swing onto the landing. MIMO follows as I sprint toward the elevator doors.\n\nMy hairpin lies on the floor, exactly where it landed.\n\nI pick it up. The elevator is empty.\n\n*Shit.*\n\nHe was never inside.\n\nTricks of the light are commonplace in the Spire. Was it some kind of projected illusion?\n\nI turn to survey the rest of the floor. This is the institute's urban combat simulation.\n\nOne after another, the overhead lights flicker on. Somewhere behind the walls, machinery begins to move. Reinforced security doors slam shut across the floor, sealing every access point. A soft chime echoes through the corridor and the feedback from the intercom berates my ears."}, {"actor": "Light", "content": "\"Ah, Zafira. I was beginning to think you'd skip class, please, join *us*.\""}, {"actor": "Mina", "content": "I turn toward the nearest speaker. MIMO registers another sound source behind me. Then another. The entire floor seems to be talking.\n\nPartitions rise, each constructed from transparent microLED panels. Patterns flicker across their surfaces, throwing off my NVision's aim-assist."}, {"actor": "Light", "content": "\"You're late!\""}, {"actor": "Mina", "content": "We have no choice. MIMO begins mapping the maze, marking every passage he explores. Trémaux's algorithm: optimal but one problem.\n\nIt's predictable.\n\nA partition shoots up between MIMO and I. I try to circle around it, but another wall rises from the floor, blocking the passage.\n\n\"MIMO?!\"\n\nMIMO's camera feed appears in my NVision. We're still connected.\n\nI can see his map updating in real time. He marks a passage, doubles back, and tries another.\n\nThen the passage disappears as the path ahead is obstructed, and another opens to his right. The maze is changing too quickly, MIMO's struggling to calculate the solution."}, {"actor": "Candy", "content": "(NOTE: Pea-tra)\n\"Hi… Zafira. I'm Petra.\""}, {"actor": "Mina", "content": "The delivery is delicate but laced with malice. Feminine and predatory.\n\nI swing around and send a bullet through her head. The transparent display behind her cracks on impact, and Petra's image fractures into a scattering of pixels before disappearing. My confusion is interrupted as an elbow slams into me from the side.\n\n\"UGH!\"\n\nMy pistol skids across the floor. She catches my wrist and drives it into the wall. I strike her ribs with my elbow, forcing her to release me.\n\nShe doesn't back away.\n\nShe gets inside my guard and drives a knee into my stomach. Before I can recover, she takes me to the floor.\n\n\"Fuck!\"\n\nWe struggle for position. She tries to pin me, but I manage to get a knee between us and push her weight off-centre. I roll onto my side and reverse the position, twisting her arm behind her back.\n\nShe struggles, but I keep my weight over her shoulder until she stops."}, {"actor": "Candy", "content": "\"Shit, you do actually fight like a pig.\""}, {"actor": "Light", "content": "(direction)\n\"Maniacal Laughter, hold for as long as you want.\"\n\n\"Zafira. Do you know why I picked Raam of all people to be one of my first victims?\""}, {"actor": "Candy", "content": "\"You're going to tell her? Oh this is my favorite story!\""}, {"actor": "Mina", "content": "Petra turns her head towards me. She's smiling.\n\n\"Don't… you fucking say his name again.\"\n\nI hear his voice echoing throughout the maze. Even with MIMO's sound localization system, I can't pin him down."}, {"actor": "Light", "content": "\"You know, your father was a very particular man, Zafira. He had rather specific expectations for his daughter.\"\n\n\"Old Mr. Noor couldn't bear the thought of his precious daughter falling in love with some riff-raff from the Indian slums.\""}, {"actor": "Mina", "content": "My heartrate accelerates as I'm overwhelmed with realization."}, {"actor": "Candy", "content": "\"What could he have done to Raam?\""}, {"actor": "Mina", "content": "The question hangs in the air. Petra's catalyst fills the void in my memory like a yeast in peroxide and I'm thirteen years old again.\n\nBefore I have time to press him, a faint hissing comes from above. I maintain my hold on Petra until a sharp, chemical scent overwhelms me. I try to hold my breath, but I don't know how long I've already been exposed. My head begins to feel heavy.\n\nPetra starts twisting underneath me. I try to force her back down, but my arms aren't responding properly. She manages to turn onto her side, wrenching her arm free before driving her weight into me. I lose my balance, and she kicks me away."}, {"actor": "Candy", "content": "\"Fucking bitch!\""}, {"actor": "Mina", "content": "I hit the floor hard. I try to get back up, but my legs won't cooperate. The glowing panels begin to blur, and I struggle to make sense of the voices echoing around me.\n\nStochastic's laughing rings through my ears and everything goes dark."}]}];
+const PALETTE = ["#38bdf8","#4ade80","#f472b6","#fbbf24","#a78bfa","#fb923c","#2dd4bf"];
+const actorColors = {};
+let colorIdx = 0;
+function getActorColor(actor) {
+  if (!actorColors[actor]) {
+    actorColors[actor] = PALETTE[colorIdx++ % PALETTE.length];
+  }
+  return actorColors[actor];
+}
+
+let currentSceneIdx = 0;
+let selectedActor = "ALL";
+
+function syncFromUrl() {
+  const rawHash = window.location.hash.replace(/^#\/?/, "");
+  const [hashScene, hashQuery] = rawHash.split("?");
+  const params = new URLSearchParams(hashQuery || window.location.search);
+  const sceneId = hashScene || params.get("scene") || "";
+  const actorParam = params.get("actor") || "ALL";
+  const onlyParam = params.get("only") === "1";
+
+  if (sceneId) {
+    const idx = SCENES.findIndex(s => s.scene_id === sceneId);
+    if (idx >= 0) currentSceneIdx = idx;
+  }
+  selectedActor = actorParam;
+  const chk = document.getElementById("only-mine");
+  if (chk) chk.checked = onlyParam;
+}
+
+function updateUrl() {
+  const sc = SCENES[currentSceneIdx];
+  const params = new URLSearchParams();
+  if (selectedActor && selectedActor !== "ALL") params.set("actor", selectedActor);
+  if (document.getElementById("only-mine").checked) params.set("only", "1");
+  const qs = params.toString();
+  const nextHash = `#${sc.scene_id}${qs ? "?" + qs : ""}`;
+  if (window.location.hash !== nextHash) {
+    history.replaceState(null, "", nextHash);
+  }
+}
+
+function escapeHtml(s) {
+  return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+function formatContent(text, lineCounter) {
+  return text.split(/\n\s*\n/).map(para => {
+    const trimmed = para.trim();
+    if (!trimmed) return "";
+    const num = ++lineCounter.n;
+    let html = escapeHtml(trimmed)
+      .replace(/\*([^*]+)\*/g, "<em>$1</em>")
+      .replace(/\n/g, "<br>");
+    if (trimmed.startsWith("(") && trimmed.includes(")")) {
+      html = html.replace(/^(\([^)]+\))/, '<span class="paren">$1</span>');
+    } else if (trimmed.startsWith("[") && trimmed.includes("]")) {
+      html = html.replace(/^(\[[^\]]+\])/, '<span class="paren">$1</span>');
+    }
+    return `<div class="line-row"><span class="line-num">${String(num).padStart(2, "0")}</span><div class="line-text">${html}</div></div>`;
+  }).join("");
+}
+
+function renderSidebar() {
+  const list = document.getElementById("scene-list");
+  list.innerHTML = "";
+  SCENES.forEach((sc, i) => {
+    const btn = document.createElement("button");
+    btn.className = "scene-btn" + (i === currentSceneIdx ? " active" : "");
+    btn.innerHTML = `<span class="stitle">${escapeHtml(sc.title)}</span><span class="sts">${escapeHtml(sc.timestamp.replace("T"," "))}</span>`;
+    btn.onclick = () => {
+      currentSceneIdx = i;
+      selectedActor = "ALL";
+      document.getElementById("only-mine").checked = false;
+      updateUrl();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+    list.appendChild(btn);
+  });
+}
+
+function renderPills(sc) {
+  const counts = {};
+  sc.blocks.forEach(b => { counts[b.actor] = (counts[b.actor] || 0) + 1; });
+  const actors = Object.keys(counts);
+  const wrap = document.getElementById("actor-pills");
+  wrap.innerHTML = "";
+
+  const makePill = (label, val) => {
+    const b = document.createElement("button");
+    b.className = "pill" + (selectedActor === val ? " active" : "");
+    b.textContent = label;
+    b.onclick = () => { selectedActor = val; updateUrl(); renderPills(sc); renderBlocks(sc); };
+    wrap.appendChild(b);
+  };
+  makePill(`All (${sc.blocks.length})`, "ALL");
+  actors.forEach(a => makePill(`${a} (${counts[a]})`, a));
+}
+
+function renderBlocks(sc) {
+  const onlyMine = document.getElementById("only-mine").checked;
+  const body = document.getElementById("script-body");
+  body.innerHTML = "";
+  const lineCounter = { n: 0 };
+  sc.blocks.forEach(b => {
+    const renderedLines = formatContent(b.content, lineCounter);
+    if (onlyMine && selectedActor !== "ALL" && b.actor !== selectedActor) return;
+    const div = document.createElement("div");
+    let cls = "block";
+    if (selectedActor !== "ALL") {
+      cls += (b.actor === selectedActor) ? " highlighted" : " dimmed";
+    }
+    div.className = cls;
+    const col = getActorColor(b.actor);
+    div.style.borderLeftColor = col;
+    div.innerHTML = `<div class="actor-label" style="color:${col}">${escapeHtml(b.actor)}</div>${renderedLines}`;
+    body.appendChild(div);
+  });
+}
+
+function renderAll() {
+  const sc = SCENES[currentSceneIdx];
+  renderSidebar();
+  document.getElementById("scene-title").textContent = sc.title;
+  document.getElementById("scene-meta").textContent = `${sc.timestamp.replace("T"," ")}  ·  ${sc.blocks.length} voice blocks`;
+  document.getElementById("raw-link").href = sc.filename;
+  renderPills(sc);
+  renderBlocks(sc);
+}
+
+document.getElementById("only-mine").addEventListener("change", () => { updateUrl(); renderBlocks(SCENES[currentSceneIdx]); });
+document.getElementById("copy-link-btn").addEventListener("click", () => {
+  updateUrl();
+  const btn = document.getElementById("copy-link-btn");
+  navigator.clipboard.writeText(window.location.href).then(() => {
+    btn.textContent = "Copied!";
+    setTimeout(() => { btn.textContent = "Copy Share Link"; }, 1400);
+  });
+});
+window.addEventListener("hashchange", () => { syncFromUrl(); renderAll(); });
+syncFromUrl();
+updateUrl();
+renderAll();
+</script>
+</body>
+</html>
