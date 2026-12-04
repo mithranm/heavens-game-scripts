@@ -1,0 +1,248 @@
+---
+scene_id: atlas_and_adam_childhood
+title: Atlas & Adam Childhood (Jordan Orphanage & Miami Canal Docks)
+timestamp: 2035-08-15T21:00:00-05:00
+after: ['death_of_zafiras_childhood_friend']
+before: ['zafira_crosses_southwest_bridge']
+---
+# Atlas & Adam Childhood (Jordan Orphanage & Miami Canal Docks)
+2035-08-15 21:00:00 EST
+
+[Mithran]
+"Tonight's the night, Atlas. We're going to start making enough money to move to Centroid."
+[/Mithran]
+
+[Azaan]
+Adam has been talking about this all afternoon. He's got the shaky leg.
+[/Azaan]
+
+[Mithran]
+"We're going to have our own place. No more shitty classrooms, no more curfews. We could actually do something with our lives!"
+[/Mithran]
+
+[Azaan]
+I can't help but smile. His ambition is what carries me through the toughest of times. Sometimes I wonder where I'd be without him.
+[/Azaan]
+
+[Mithran]
+"We're going to be so *fucking* rich!"
+[/Mithran]
+
+[Azaan]
+Fifty miles east across the water, Centroid is still rising out of the ocean. Skylar's crew potentially offers more money than we'd ever see stuck here in the Orphanage.
+
+But I've heard the stories.
+
+Pirate recruits end up in jail, or dead, never heard from again. I fingerspell.
+[/Azaan]
+
+[Mithran]
+(Whispering to himself, reading Atlas's signs)
+"Should we really do this? We're taking a huge risk."
+
+"We? I mean... I could just go, right? You stay out of it."
+[/Mithran]
+
+[Azaan]
+Not what I wanted to hear. I grab my phone and start typing.
+
+"Fuck that. We do this together."
+[/Azaan]
+
+[Mithran]
+"Yeah, that's what I thought."
+[/Mithran]
+
+[Azaan]
+Adam's grin returns. I suppose there's no talking him out of it.
+
+We head over to the bedrooms to hide our phones under our pillows. We'll also need a wardrobe change. Dark clothing is preferred by the Pirates.
+
+I change into a dark gray zip-up jacket and gray jeans. Adam puts on a black collared shirt and dress pants. He needs to chill out.
+
+It's nine o'clock, right after curfew. The hallway lights dim to night mode. We wait near the laundry room until Sister Clara's footsteps fade down the stairs.
+
+Adam looks over at me.
+[/Azaan]
+
+[Mithran]
+"Ready?"
+[/Mithran]
+
+[Azaan]
+I nod.
+
+We slip out through the back laundry window and cut through two side alleys toward the canal docks.
+
+Fifty miles east, Centroid's construction glow is barely visible along the horizon. It's strange to think that a place like that is being built so close to somewhere like this.
+
+Skylar is waiting under a dead streetlight by an old boat shed, leaning against a metal crate.
+
+She's not quite what I expected. Her dark hair is neatly tied back, and she's wearing a plain, buttoned-up coat. There's nothing particularly intimidating about her appearance. No flashy jewelry, no obvious weapons, no effort to look dangerous. She could pass for an office worker or a school administrator.
+
+Even her expression is rather pleasant.
+
+It's difficult to reconcile that with the stories about her crew.
+[/Azaan]
+
+[Vacant: Skylar]
+"Look who actually showed up. And you brought your quiet half, Adam."
+[/Vacant: Skylar]
+
+[Mithran]
+"AJ's with me. We're a duo."
+[/Mithran]
+
+[Vacant: Skylar]
+"A duet? That's cute."
+[/Vacant: Skylar]
+
+[Azaan]
+She gives us an almost amused smile before signaling for us to follow her onto the boat.
+
+It's a pretty big fishing vessel, but it's old. Paint is peeling along the hull, and the deck creaks under our feet. We climb aboard without asking questions.
+
+She leads us down a short ladder into the boat's hold. A single yellow bulb hangs overhead. Along the far wall sit two wire cages, each holding a chicken.
+
+Skylar stops beside a wooden crate and pulls out two revolvers from her coat. She sets them down.
+
+She loads two bullets into the first revolver and spins its cylinder before closing it. She loads one more into the other and does the same.
+[/Azaan]
+
+[Vacant: Skylar]
+"Time for your initiation, children."
+[/Vacant: Skylar]
+
+[Azaan]
+She picks up the first revolver and looks between us.
+[/Azaan]
+
+[Vacant: Skylar]
+"Here's how this works. Eleven trigger pulls between all of us. Neither revolver gets pulled more than six times. You have to aim at every living thing in this hold at least once. And if a bullet fires, it has to be a point-blank kill."
+[/Vacant: Skylar]
+
+[Azaan]
+She pauses, looking at Adam.
+[/Azaan]
+
+[Vacant: Skylar]
+"Understand?"
+[/Vacant: Skylar]
+
+[Azaan]
+Adam nods.
+
+She approaches the first cage and presses the revolver against the wire mesh.
+
+Bang. One.
+
+The shot rings through the tight room as the chicken drops. I flinch backward toward the ladder. Adam doesn't move an inch.
+[/Azaan]
+
+[Vacant: Skylar]
+"That's dinner."
+[/Vacant: Skylar]
+
+[Azaan]
+She holds the revolver out. Adam takes it, examining the cylinder.
+[/Azaan]
+
+[Mithran]
+"You must have loaded two bullets right next to each other. It's about fifty-fifty whether the next chamber is live."
+[/Mithran]
+
+[Azaan]
+Skylar's silence is the tell.
+
+Adam turns toward the second cage.
+
+Click. Two.
+[/Azaan]
+
+[Mithran]
+"There. The next three chambers are all empty."
+[/Mithran]
+
+[Azaan]
+He turns the barrel toward himself and presses it against his chest.
+
+Click. Three.
+
+Then he points it at me.
+
+Adam grins.
+
+I freeze. I heard the logic. But staring down a gun barrel in my best friend's hand makes my knees go weak.
+
+*I'm scared.*
+
+Adam's smile disappears. He turns the barrel toward Skylar.
+
+Click. Four.
+
+Adam brings the gun down and extends it toward me, grip first.
+[/Azaan]
+
+[Mithran]
+"Trust me, AJ. This is the last empty chamber. After this, we switch guns. The next one's even easier."
+[/Mithran]
+
+[Azaan]
+I stare at the revolver. I don't reach for it.
+[/Azaan]
+
+[Mithran]
+"Come on, bro. It's empty."
+[/Mithran]
+
+[Azaan]
+I shake my head.
+
+I look down at the floorboards.
+
+Adam's expression tightens. He lets out an annoyed breath, snatches the revolver back, and steps toward me.
+[/Azaan]
+
+[Mithran]
+"Why can't you just trust me, you need to remember who I am!"
+[/Mithran]
+
+[Azaan]
+He presses the barrel against my chest.
+
+Click. Five.
+
+I flinch anyway.
+
+Adam sets it down and picks up the other revolver. He walks over to the last cage and holds the barrel against its wire mesh, inches from the chicken.
+
+Click. Six.
+
+Click. Seven.
+
+Click. Eight.
+
+Click. Nine.
+
+Bang. The chicken bursts into a cloud of feathers.
+
+Ten.
+
+Adam turns the barrel on himself.
+
+Click. Eleven.
+
+He sets the revolver down.
+[/Azaan]
+
+[Vacant: Skylar]
+"Not bad, kid. Most people see a gun and stop thinking."
+[/Vacant: Skylar]
+
+[Azaan]
+She picks up the first revolver and holds it out to Adam. The one with the remaining bullet still waiting in its cylinder.
+[/Azaan]
+
+[Vacant: Skylar]
+"You're in, Adam."
+[/Vacant: Skylar]

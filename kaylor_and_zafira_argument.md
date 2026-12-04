@@ -1,0 +1,50 @@
+---
+scene_id: kaylor_and_zafira_argument
+title: Professor Kaylor's and Zafira's Argument (Spire HQ)
+timestamp: 2041-08-13T14:00:00-05:00
+after: ['death_of_zafiras_childhood_friend']
+before: ['zafira_crosses_southwest_bridge']
+---
+# Professor Kaylor's and Zafira's Argument (Spire HQ)
+2041-08-13 14:00:00 EST
+
+[Mina]
+"Kaylor what have you done!"
+
+I gently slam my hand down on the exotic hardwood, my eyes piercing into his stone cold stoicism.
+[/Mina]
+
+[TheDude]
+"There's no need for a staring contest, Ms. Noor."
+[/TheDude]
+
+[Mina]
+"You pulled the candidate shortlist out of my email, without even asking me beforehand?"
+
+I try not to raise my voice, but it turns into a cobra's hiss.
+
+"I was going to scout every one of those subjects myself, on my own time!"
+[/Mina]
+
+[TheDude]
+"Zafira, you and I both know that would be a horrendous use of your time. I need you to just pick someone and focus on cultivating them. I do not appreciate you wasting billable hours on your own whims."
+[/TheDude]
+
+[Mina]
+*Hate it when he only hears what he wants to.*
+
+"I just said I wasn't billing anyone for this! I want to ensure I choose the *right* candidate to stick my name next to."
+[/Mina]
+
+[TheDude]
+"I sympathize with your ambition. I know it's why you left your doctoral program. Still, you're a professional on our payroll. Your priority is moving onto the next phase of the mission. That is *final*."
+[/TheDude]
+
+[Mina]
+(Nearly drop the F bomb, but hold your tongue)
+"Fine."
+
+I take my leave with haste, but with enough restraint to avoid making a scene for the rest of the floor to enjoy.
+
+This is the worst day of my week.
+[/Mina]
